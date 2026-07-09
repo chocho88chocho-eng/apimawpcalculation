@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API PUMP MAWP 계산기</title>
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 추가적인 커스텀 스타일이 필요한 경우 여기에 작성 */
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 flex items-center justify-center p-4 font-sans text-slate-800">
+
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-slate-100">
+        
+        <!-- Header -->
+        <div class="bg-blue-600 p-6 text-white text-center">
+            <div class="flex justify-center items-center mb-3">
+                <!-- Calculator Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 mr-2 opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="16" height="20" x="4" y="2" rx="2"></rect>
+                    <line x1="8" x2="16" y1="6" y2="6"></line>
+                    <line x1="16" x2="16.01" y1="10" y2="10"></line>
+                    <line x1="12" x2="12.01" y1="10" y2="10"></line>
+                    <line x1="8" x2="8.01" y1="10" y2="10"></line>
+                    <line x1="16" x2="16.01" y1="14" y2="14"></line>
+                    <line x1="12" x2="12.01" y1="14" y2="14"></line>
+                    <line x1="8" x2="8.01" y1="14" y2="14"></line>
+                    <line x1="16" x2="16.01" y1="18" y2="18"></line>
+                    <line x1="12" x2="12.01" y1="18" y2="18"></line>
+                    <line x1="8" x2="8.01" y1="18" y2="18"></line>
+                </svg>
+                <h1 class="text-2xl font-bold tracking-tight">API PUMP MAWP 계산기</h1>
+            </div>
+            <p class="text-blue-100 text-sm">ASME B16.5 TABLE 2-2.3 Materials</p>
+        </div>
+
+        <div class="p-6">
+            <!-- Input Section -->
+            <div class="flex flex-col md:flex-row gap-4 mb-6">
+                <div class="flex-1">
+                    <label class="block text-sm font-semibold text-slate-700 mb-2" for="class-select">
+                        Class 선택
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <!-- Settings Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </div>
+                        <select id="class-select" class="block w-full pl-10 pr-10 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-lg appearance-none bg-white">
+                            <option value="300">Class 300</option>
+                            <option value="600">Class 600</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+                            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-1">
+                    <label class="block text-sm font-semibold text-slate-700 mb-2" for="temperature">
+                        온도 입력 (℃)
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <!-- Thermometer Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                            </svg>
+                        </div>
+                        <input id="temperature" type="number" value="60" class="block w-full pl-10 pr-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-lg" placeholder="예: 60">
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2 ml-1">
+                        * 범위: -29℃ ~ 450℃
+                    </p>
+                </div>
+            </div>
+
+            <!-- Result Section -->
+            <div class="bg-slate-50 rounded-xl border border-slate-200 p-6 mb-4 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
+                    <!-- Gauge Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-24 h-24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m12 14 4-4"></path>
+                        <path d="M3.34 16a10 10 0 1 1 17.32 0"></path>
+                    </svg>
+                </div>
+                <h2 class="text-sm font-semibold text-slate-500 mb-1 uppercase tracking-wider">
+                    API PUMP MAWP
+                </h2>
+                
+                <!-- Error Message -->
+                <div id="error-message" class="hidden text-red-500 font-medium py-2 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+                    <span id="error-text"></span>
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="hidden text-slate-400 py-2">
+                    온도를 입력해주세요.
+                </div>
+
+                <!-- Result Display -->
+                <div id="result-display" class="hidden flex-col gap-1 mt-2">
+                    <div class="flex items-baseline">
+                        <span id="result-bar" class="text-4xl font-extrabold text-blue-700">0.00</span>
+                        <span class="text-lg text-slate-500 ml-2 font-medium">bar</span>
+                    </div>
+                    <div class="flex items-baseline">
+                        <span id="result-kg" class="text-2xl font-bold text-blue-600/80">0.00</span>
+                        <span class="text-base text-slate-500 ml-2 font-medium">kg/cm²</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warning Message -->
+            <div id="warning-message" class="hidden items-start bg-yellow-50 text-yellow-800 p-4 rounded-lg text-sm border border-yellow-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+                <p id="warning-text"></p>
+            </div>
+
+            <!-- Data Reference Toggle -->
+            <div class="mt-8 pt-6 border-t border-slate-100">
+                <details class="group">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none text-sm text-slate-600 hover:text-blue-600 transition-colors">
+                        <span>참조 데이터 테이블 보기 (Class <span id="table-class-title">300</span>)</span>
+                        <span class="transition group-open:rotate-180">
+                            <svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                        </span>
+                    </summary>
+                    <div class="text-slate-500 mt-4 text-sm animate-fade-in">
+                        <div class="grid grid-cols-2 gap-2 text-center bg-slate-100 p-2 rounded-t-lg font-semibold text-slate-700">
+                            <div>Temp (℃)</div>
+                            <div>Pressure (bar)</div>
+                        </div>
+                        <div id="reference-table-body" class="max-h-48 overflow-y-auto border border-t-0 border-slate-100 rounded-b-lg">
+                            <!-- Table rows will be inserted here by JS -->
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // Data
+        const classData = {
+            '300': [
+                { temp: -29, press: 41.4 }, { temp: 38, press: 41.4 }, { temp: 50, press: 40.0 }, { temp: 100, press: 34.8 },
+                { temp: 150, press: 31.4 }, { temp: 200, press: 29.2 }, { temp: 250, press: 27.5 }, { temp: 300, press: 26.1 },
+                { temp: 325, press: 25.5 }, { temp: 350, press: 25.1 }, { temp: 375, press: 24.8 }, { temp: 400, press: 24.3 },
+                { temp: 425, press: 23.9 }, { temp: 450, press: 23.4 }
+            ],
+            '600': [
+                { temp: -29, press: 82.7 }, { temp: 38, press: 82.7 }, { temp: 50, press: 80.0 }, { temp: 100, press: 69.6 },
+                { temp: 150, press: 62.8 }, { temp: 200, press: 58.3 }, { temp: 250, press: 54.9 }, { temp: 300, press: 52.1 },
+                { temp: 325, press: 51.0 }, { temp: 350, press: 50.1 }, { temp: 375, press: 49.5 }, { temp: 400, press: 48.6 },
+                { temp: 425, press: 47.7 }, { temp: 450, press: 46.8 }
+            ]
+        };
+
+        // DOM Elements
+        const classSelect = document.getElementById('class-select');
+        const tempInput = document.getElementById('temperature');
+        
+        const errorMessage = document.getElementById('error-message');
+        const errorText = document.getElementById('error-text');
+        const emptyState = document.getElementById('empty-state');
+        const resultDisplay = document.getElementById('result-display');
+        const resultBar = document.getElementById('result-bar');
+        const resultKg = document.getElementById('result-kg');
+        
+        const warningMessage = document.getElementById('warning-message');
+        const warningText = document.getElementById('warning-text');
+        
+        const tableClassTitle = document.getElementById('table-class-title');
+        const referenceTableBody = document.getElementById('reference-table-body');
+
+        // Functions
+        function renderTable(selectedClass) {
+            tableClassTitle.textContent = selectedClass;
+            const data = classData[selectedClass];
+            
+            referenceTableBody.innerHTML = '';
+            
+            data.forEach(row => {
+                const tempLabel = row.temp === -29 ? '-29 ~ 38' : row.temp;
+                const pressLabel = row.press.toFixed(1);
+                
+                const div = document.createElement('div');
+                div.className = 'grid grid-cols-2 gap-2 text-center p-2 border-b border-slate-100 last:border-0 hover:bg-slate-50';
+                div.innerHTML = `<div>${tempLabel}</div><div>${pressLabel}</div>`;
+                referenceTableBody.appendChild(div);
+            });
+        }
+
+        function calculatePressure() {
+            const currentClass = classSelect.value;
+            const tempVal = parseFloat(tempInput.value);
+            const currentTableData = classData[currentClass];
+
+            // Reset UI states
+            errorMessage.classList.add('hidden');
+            errorMessage.classList.remove('flex');
+            warningMessage.classList.add('hidden');
+            warningMessage.classList.remove('flex');
+            resultDisplay.classList.add('hidden');
+            resultDisplay.classList.remove('flex');
+            emptyState.classList.remove('hidden');
+
+            if (isNaN(tempVal)) return;
+
+            // Validate Range
+            if (tempVal < -29 || tempVal > 450) {
+                errorText.textContent = '입력 가능한 온도 범위를 벗어났습니다. (-29℃ ~ 450℃)';
+                errorMessage.classList.remove('hidden');
+                errorMessage.classList.add('flex');
+                emptyState.classList.add('hidden');
+                return;
+            }
+
+            // Warnings
+            if (tempVal > 425) {
+                warningText.textContent = '참고: A182 Gr. F304L 및 A240 Gr. 304L 재질은 425℃를 초과하여 사용할 수 없습니다.';
+                warningMessage.classList.remove('hidden');
+                warningMessage.classList.add('flex');
+            }
+
+            // Calculation
+            let finalPressure = null;
+
+            const exactMatch = currentTableData.find(d => d.temp === tempVal);
+            if (exactMatch) {
+                finalPressure = Math.floor(exactMatch.press * 100) / 100;
+            } else {
+                for (let i = 0; i < currentTableData.length - 1; i++) {
+                    const t1 = currentTableData[i].temp;
+                    const t2 = currentTableData[i + 1].temp;
+
+                    if (tempVal > t1 && tempVal < t2) {
+                        const p1 = currentTableData[i].press;
+                        const p2 = currentTableData[i + 1].press;
+
+                        // Linear Interpolation
+                        const interpolatedPressure = p1 + ((p2 - p1) / (t2 - t1)) * (tempVal - t1);
+                        finalPressure = Math.floor(interpolatedPressure * 100) / 100;
+                        break;
+                    }
+                }
+            }
+
+            // Update Result UI
+            if (finalPressure !== null) {
+                resultBar.textContent = finalPressure.toFixed(2);
+                resultKg.textContent = (Math.floor(finalPressure * 1.019716 * 100) / 100).toFixed(2);
+                
+                emptyState.classList.add('hidden');
+                resultDisplay.classList.remove('hidden');
+                resultDisplay.classList.add('flex');
+            }
+        }
+
+        // Event Listeners
+        classSelect.addEventListener('change', () => {
+            renderTable(classSelect.value);
+            calculatePressure();
+        });
+
+        tempInput.addEventListener('input', calculatePressure);
+
+        // Initial Load
+        renderTable(classSelect.value);
+        calculatePressure();
+
+    </script>
+</body>
+</html>
